@@ -1,7 +1,12 @@
 import axios from 'axios'
 
-const BASE_URL =
-  import.meta.env.VITE_API_URL || 'http://localhost:8000'
+const BASE_URL = import.meta.env.PROD
+  ? import.meta.env.VITE_API_URL
+  : 'http://localhost:8000'
+
+if (!BASE_URL) {
+  throw new Error('VITE_API_URL is missing')
+}
 
 const api = axios.create({
   baseURL: BASE_URL,
@@ -31,7 +36,11 @@ api.interceptors.response.use(
   async (error) => {
     const originalRequest = error.config
 
-    if (error.response?.status === 401 && !originalRequest._retry) {
+    if (
+      error.response?.status === 401 &&
+      !originalRequest._retry &&
+      !originalRequest.url?.includes('/api/users/login/')
+    ) {
       originalRequest._retry = true
 
       try {
@@ -45,16 +54,13 @@ api.interceptors.response.use(
         const { access } = response.data
 
         localStorage.setItem('access_token', access)
-
         api.defaults.headers.common['Authorization'] = `Bearer ${access}`
-
         originalRequest.headers['Authorization'] = `Bearer ${access}`
 
         return api(originalRequest)
       } catch (refreshError) {
         localStorage.removeItem('access_token')
         localStorage.removeItem('refresh_token')
-
         window.location.href = '/login'
 
         return Promise.reject(refreshError)
@@ -64,6 +70,4 @@ api.interceptors.response.use(
     return Promise.reject(error)
   }
 )
-
 export default api
-

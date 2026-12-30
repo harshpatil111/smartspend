@@ -154,10 +154,14 @@ USE_TZ = True
 STATIC_URL = 'static/'
 
 # CORS settings
+
+
 CORS_ALLOWED_ORIGINS = [
     "http://localhost:5173",
     "http://127.0.0.1:5173",
-    "https://smartspend-c8oitm7rg-harshh-s-projects.vercel.app",
+    "https://smartspend-sigma-five.vercel.app",
+    "https://smartspend-git-main-harshh-s-projects.vercel.app",
 ]
+
 
 CORS_ALLOW_CREDENTIALS = True
