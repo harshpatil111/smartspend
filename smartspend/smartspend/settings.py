@@ -33,7 +33,11 @@ SECRET_KEY = os.getenv("SECRET_KEY")
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = os.getenv("DEBUG") == "True"
 
-ALLOWED_HOSTS = ["localhost", "127.0.0.1", "0.0.0.0"]
+ALLOWED_HOSTS = [
+    "localhost",
+    "127.0.0.1",
+    "smartspend-backend-v6wp.onrender.com",
+]
 
 
 # Application definition
@@ -153,6 +157,7 @@ STATIC_URL = 'static/'
 CORS_ALLOWED_ORIGINS = [
     "http://localhost:3000",
     "http://127.0.0.1:3000",
+    "https://smartspend-backend-v6wp.onrender.com",
 ]
 
 CORS_ALLOW_CREDENTIALS = True
